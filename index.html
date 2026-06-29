@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楠栀导航站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#0E2C9B',
+                        darkbg: '#0F172A',
+                        darkcard: '#1E293B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .nav-card-hover {
+                @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-darkbg text-gray-800 dark:text-gray-100 min-h-screen transition-colors duration-300">
+    <!-- 顶部导航栏 -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-darkbg/80 border-b border-gray-200 dark:border-gray-700">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa fa-compass text-primary text-2xl"></i>
+                <span class="text-xl font-bold">楠栀</span>
+            </div>
+
+            <!-- 全局搜索框 -->
+            <div class="hidden md:flex flex-1 max-w-md mx-8">
+                <div class="relative w-full">
+                    <i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input id="searchInput" type="text" placeholder="搜索站点、工具、资源..." 
+                        class="w-full pl-10 pr-4 py-2 rounded-lg bg-gray-100 dark:bg-darkcard border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary/30">
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <!-- 频道直达按钮 -->
+                <a href="https://t.me/nan_zhill" target="_blank" 
+                    class="hidden sm:flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg transition-colors">
+                    <i class="fa fa-telegram"></i>
+                    <span>加入频道</span>
+                </a>
+                <!-- 暗色模式切换 -->
+                <button id="themeToggle" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 dark:bg-darkcard hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <i class="fa fa-moon-o dark:hidden"></i>
+                    <i class="fa fa-sun-o hidden dark:inline"></i>
+                </button>
+                <!-- 移动端菜单 -->
+                <button class="md:hidden w-10 h-10 flex items-center justify-center">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Banner 频道推广区 -->
+        <section class="mb-10 rounded-2xl bg-gradient-to-r from-primary to-secondary p-8 text-white">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold mb-2">官方Telegram频道</h2>
+                    <p class="text-white/80 mb-4">获取最新工具更新、技术教程、独家资源，第一时间接收推送</p>
+                    <a href="https://t.me/nan_zhill" target="_blank" 
+                        class="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary font-medium rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fa fa-telegram text-xl"></i>
+                        立即加入 @nan_zhill
+                    </a>
+                </div>
+                <i class="fa fa-paper-plane text-8xl text-white/20 hidden md:block"></i>
+            </div>
+        </section>
+
+        <!-- 导航分类区 -->
+        <section id="navContainer">
+            <!-- 分类1：开发工具 -->
+            <div class="mb-10 nav-category" data-category="dev">
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <i class="fa fa-code text-primary"></i>
+                    开发工具
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                    <a href="https://github.com" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                                <i class="fa fa-github text-xl"></i>
+                            </div>
+                            <span class="font-medium">GitHub</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">全球最大代码托管平台</p>
+                    </a>
+                    <a href="https://code.visualstudio.com" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400">
+                                <i class="fa fa-terminal text-xl"></i>
+                            </div>
+                            <span class="font-medium">VS Code</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">微软轻量代码编辑器</p>
+                    </a>
+                    <a href="https://hub.docker.com" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400">
+                                <i class="fa fa-cube text-xl"></i>
+                            </div>
+                            <span class="font-medium">Docker Hub</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">容器镜像官方仓库</p>
+                    </a>
+                    <a href="https://stackoverflow.com" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 dark:text-orange-400">
+                                <i class="fa fa-question-circle text-xl"></i>
+                            </div>
+                            <span class="font-medium">Stack Overflow</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">程序员技术问答社区</p>
+                    </a>
+                    <a href="https://developer.mozilla.org" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-600 dark:text-red-400">
+                                <i class="fa fa-book text-xl"></i>
+                            </div>
+                            <span class="font-medium">MDN Web Docs</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">Web技术官方文档</p>
+                    </a>
+                    <a href="https://gitee.com" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-600 dark:text-red-400">
+                                <i class="fa fa-code-fork text-xl"></i>
+                            </div>
+                            <span class="font-medium">Gitee</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">国内代码托管平台</p>
+                    </a>
+                    <a href="https://www.npmjs.com" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-600 dark:text-red-400">
+                                <i class="fa fa-puzzle-piece text-xl"></i>
+                            </div>
+                            <span class="font-medium">npm</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">Node.js包管理平台</p>
+                    </a>
+                    <a href="https://www.jetbrains.com" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-900/30 flex items-center justify-center text-gray-600 dark:text-gray-400">
+                                <i class="fa fa-laptop text-xl"></i>
+                            </div>
+                            <span class="font-medium">JetBrains</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">专业开发工具全家桶</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 分类2：资源素材 -->
+            <div class="mb-10 nav-category" data-category="resource">
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <i class="fa fa-picture-o text-primary"></i>
+                    资源素材
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                    <a href="https://unsplash.com" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center text-yellow-600 dark:text-yellow-400">
+                                <i class="fa fa-image text-xl"></i>
+                            </div>
+                            <span class="font-medium">Unsplash</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">免费高清无版权图库</p>
+                    </a>
+                    <a href="https://fonts.google.com" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center text-pink-600 dark:text-pink-400">
+                                <i class="fa fa-font text-xl"></i>
+                            </div>
+                            <span class="font-medium">Google Fonts</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">开源免费字体库</p>
+                    </a>
+                    <a href="https://www.pexels.com" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                                <i class="fa fa-file-image-o text-xl"></i>
+                            </div>
+                            <span class="font-medium">Pexels</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">免费图片视频素材库</p>
+                    </a>
+                    <a href="https://pixabay.com" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400">
+                                <i class="fa fa-paint-brush text-xl"></i>
+                            </div>
+                            <span class="font-medium">Pixabay</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">无版权插画矢量素材</p>
+                    </a>
+                    <a href="https://www.iconfont.cn" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 dark:text-orange-400">
+                                <i class="fa fa-smile-o text-xl"></i>
+                            </div>
+                            <span class="font-medium">Iconfont</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">阿里矢量图标库</p>
+                    </a>
+                    <a href="https://www.figma.com/community" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400">
+                                <i class="fa fa-desktop text-xl"></i>
+                            </div>
+                            <span class="font-medium">Figma社区</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">UI设计资源社区</p>
+                    </a>
+                    <a href="https://dribbble.com" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center text-pink-600 dark:text-pink-400">
+                                <i class="fa fa-basketball-ball text-xl"></i>
+                            </div>
+                            <span class="font-medium">Dribbble</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">设计作品灵感社区</p>
+                    </a>
+                    <a href="https://www.canva.cn" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-gray-200 dark:border-gray-700 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-cyan-100 dark:bg-cyan-900/30 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
+                                <i class="fa fa-magic text-xl"></i>
+                            </div>
+                            <span class="font-medium">Canva可画</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">在线平面设计工具</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 分类3：官方渠道 -->
+            <div class="mb-10 nav-category" data-category="official">
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <i class="fa fa-bullhorn text-primary"></i>
+                    官方渠道
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                    <a href="https://t.me/nan_zhill" target="_blank" class="nav-card-hover p-4 rounded-xl bg-white dark:bg-darkcard border border-primary/30 dark:border-primary/30 block">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                                <i class="fa fa-telegram text-xl"></i>
+                            </div>
+                            <span class="font-medium">Telegram频道</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-1">@nan_zhill 资源推送</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 无搜索结果提示 -->
+        <div id="noResult" class="hidden text-center py-16">
+            <i class="fa fa-search text-4xl text-gray-300 dark:text-gray-600 mb-4"></i>
+            <p class="text-gray-500 dark:text-gray-400">未找到匹配的站点</p>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="border-t border-gray-200 dark:border-gray-700 mt-10 py-6">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-gray-500 dark:text-gray-400">© 2026 楠栀.企业级导航平台</p>
+            <div class="flex items-center gap-4">
+                <a href="https://t.me/nan_zhill" target="_blank" class="text-gray-500 dark:text-gray-400 hover:text-primary transition-colors">
+                    <i class="fa fa-telegram text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 暗色模式切换
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        
+        // 初始化主题
+        if (localStorage.getItem('theme') === 'dark' || 
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // 全局搜索功能
+        const searchInput = document.getElementById('searchInput');
+        const navCards = document.querySelectorAll('.nav-card-hover');
+        const categories = document.querySelectorAll('.nav-category');
+        const noResult = document.getElementById('noResult');
+
+        searchInput.addEventListener('input', (e) => {
+            const keyword = e.target.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            navCards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(keyword)) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // 隐藏空分类
+            categories.forEach(cat => {
+                const cards = cat.querySelectorAll('.nav-card-hover');
+                let hasVisible = false;
+                cards.forEach(c => {
+                    if (c.style.display !== 'none') hasVisible = true;
+                });
+                cat.style.display = hasVisible ? 'block' : 'none';
+            });
+
+            noResult.classList.toggle('hidden', visibleCount > 0);
+        });
+    </script>
+</body>
+<script type="text/javascript" id="myhk" src="https://myhkw.cn/api/player/178169976314" key="178169976314" m="1"></script>
+                          </html>
